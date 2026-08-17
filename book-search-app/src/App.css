@@ -1,17 +1,17 @@
 :root {
-  /* Dark Modern Color Palette */
-  --bg-main: #0b0f19;             /* Ultra-dark deep space background */
-  --bg-surface: #171e2e;          /* Card and container surface color */
+  
+  --bg-main: #0b0f19;             
+  --bg-surface: #171e2e;         
   --bg-surface-hover: #1f293d;
   
   /* Violet & Purple Accents */
-  --violet-primary: #7c3aed;      /* Vivid Violet */
+  --violet-primary: #7c3aed;      
   --violet-light: #a78bfa;
   --violet-glow: rgba(124, 58, 237, 0.25);
   
   /* Text Colors */
-  --text-primary: #f8fafc;        /* Off-white */
-  --text-muted: #94a3b8;          /* Slate gray */
+  --text-primary: #f8fafc;        
+  --text-muted: #94a3b8;          
   
   /* Gradients */
   --violet-gradient: linear-gradient(135deg, #7c3aed 0%, #4c1d95 100%);
@@ -52,18 +52,18 @@ header h1 {
   margin-bottom: 1.5rem;
   background: var(--text-gradient);
   -webkit-background-clip: text;
-  background-clip: text; /* Fixed warning 1 here! */
+  background-clip: text; 
   -webkit-text-fill-color: transparent;
 }
 
-/* Isolated Emoji Class to fix text gradient fading */
+
 header h1 .emoji {
   -webkit-text-fill-color: initial;
   background: none;
   display: inline-block;
 }
 
-/* Pill-Shaped Search Input with Subtle Border Glow */
+
 .search-form {
   display: flex;
   max-width: 550px;
@@ -118,7 +118,7 @@ header h1 .emoji {
   transform: scale(0.97);
 }
 
-/* Grid & Snappy Fade-in Cards */
+
 .book-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -138,7 +138,7 @@ header h1 .emoji {
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Card Lift + Glowing Border effect on hover */
+
 .book-card:hover {
   transform: translateY(-6px);
   border-color: rgba(124, 58, 237, 0.4);
@@ -183,7 +183,7 @@ header h1 .emoji {
   font-weight: 500;
 }
 
-/* Sophisticated Blur-Backdrop Modal Overlay */
+
 .modal-backdrop {
   position: fixed;
   top: 0;
@@ -200,7 +200,7 @@ header h1 .emoji {
 }
 
 .modal-content {
-  background: #111827; /* Deep midnight gray modal */
+  background: #111827; 
   padding: 2.5rem;
   border-radius: 24px;
   max-width: 650px;
@@ -261,7 +261,7 @@ header h1 .emoji {
   font-weight: 800;
   background: var(--text-gradient);
   -webkit-background-clip: text;
-  background-clip: text; /* Fixed warning 2 here! */
+  background-clip: text; 
   -webkit-text-fill-color: transparent;
 }
 
@@ -281,7 +281,7 @@ header h1 .emoji {
   border: 1px solid rgba(124, 58, 237, 0.2);
 }
 
-/* Pulse Shimmer Loader & Dark Messages */
+
 .loader {
   text-align: center;
   font-size: 1.1rem;

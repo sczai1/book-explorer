@@ -5,7 +5,7 @@ import './App.css';
 // 1. SEARCH BAR COMPONENT (Controlled Component)
 // ==========================================
 function SearchBar({ onSearch }) {
-  const [input, setInput] = useState(''); // Controlled input state[cite: 1]
+  const [input, setInput] = useState(''); 
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -20,7 +20,7 @@ function SearchBar({ onSearch }) {
         type="text"
         placeholder="Search for books by title or author (e.g., 'dune')..."
         value={input}
-        onChange={(e) => setInput(e.target.value)} // State drives input value[cite: 1]
+        onChange={(e) => setInput(e.target.value)} 
         className="search-input"
       />
       <button type="submit" className="search-button">Search</button>
@@ -141,7 +141,7 @@ export default function App() {
     };
 
     fetchBooks();
-  }, [searchQuery]); // Dependency array reacts to query changes[cite: 1]
+  }, [searchQuery]); 
 
   return (
     <div className="app-container">
