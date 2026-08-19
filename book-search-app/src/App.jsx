@@ -12,6 +12,7 @@ export default function App() {
   const [searchResults, setSearchResults] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [hasSearched, setHasSearched] = useState(false);
   const [selectedBook, setSelectedBook] = useState(null);
   const [genreData, setGenreData] = useState({});
   const [expandedGenres, setExpandedGenres] = useState({});
@@ -38,6 +39,7 @@ export default function App() {
     if (!searchQuery.trim()) return;
     setIsLoading(true);
     setError(null);
+    setHasSearched(true);
     try {
       const response = await fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(searchQuery)}&limit=12`);
       const data = await response.json();
@@ -47,6 +49,12 @@ export default function App() {
     } finally {
       setIsLoading(false);
     }
+  };
+
+  const handleReset = () => {
+    setSearchQuery("");
+    setSearchResults([]);
+    setHasSearched(false);
   };
 
   const toggleGenreExpand = (genreId) => {
@@ -67,7 +75,10 @@ export default function App() {
             value={searchQuery}
             onChange={(e) => {
               setSearchQuery(e.target.value);
-              if (!e.target.value) setSearchResults([]);
+              if (!e.target.value) {
+                setSearchResults([]);
+                setHasSearched(false);
+              }
             }}
             placeholder="Query by title, historical author, or system code..."
             className="search-input"
@@ -82,11 +93,18 @@ export default function App() {
         {isLoading && <div className="status-text text-sepia">Consulting indexes...</div>}
         {error && <div className="status-text text-red">{error}</div>}
 
+        {!isLoading && !error && hasSearched && searchResults.length === 0 && (
+          <div className="empty-state-container">
+            <p className="empty-state-text">No books found.</p>
+            <button onClick={handleReset} className="empty-state-button">Return to Ledger</button>
+          </div>
+        )}
+
         {!isLoading && !error && searchResults.length > 0 && (
           <div className="results-section">
             <div className="results-header">
               <h2>Archival Search Results</h2>
-              <button onClick={() => { setSearchQuery(""); setSearchResults([]); }} className="clear-button">Reset Query</button>
+              <button onClick={handleReset} className="clear-button">Reset Query</button>
             </div>
             <div className="book-grid">
               {searchResults.map((book) => (
@@ -96,7 +114,7 @@ export default function App() {
           </div>
         )}
 
-        {!isLoading && !error && searchResults.length === 0 && (
+        {!isLoading && !error && !hasSearched && (
           <div className="shelves-container">
             {POPULAR_GENRES.map((genre) => {
               const isExpanded = expandedGenres[genre.id];
